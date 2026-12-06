@@ -1,157 +1,163 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { BUSINESS_NAME, PUBLIC_PHONE } from "@/lib/config";
+import { Logo } from "@/components/site/Logo";
+import { PUBLIC_PHONE } from "@/lib/config";
 import { toTelLink } from "@/lib/format";
-
-const navLinks = [
-  { href: "/mobile-mechanic", label: "Mobile Mechanic" },
-  { href: "/window-tint", label: "Window Tint" },
-  { href: "/service-areas", label: "Service Areas" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
-];
+import { navLinks } from "@/lib/navigation";
+import { cn } from "@/lib/utils";
 
 function HamburgerIcon({ open }: { open: boolean }) {
+  const bar = "absolute left-0 block h-0.5 w-6 rounded-full bg-current transition-all duration-300";
   return (
-    <div className="relative h-5 w-6">
-      <span
-        className={`absolute left-0 block h-0.5 w-6 bg-current transition-all duration-300 ${
-          open ? "top-2 rotate-45" : "top-0"
-        }`}
-      />
-      <span
-        className={`absolute left-0 top-2 block h-0.5 w-6 bg-current transition-all duration-300 ${
-          open ? "opacity-0" : "opacity-100"
-        }`}
-      />
-      <span
-        className={`absolute left-0 block h-0.5 w-6 bg-current transition-all duration-300 ${
-          open ? "top-2 -rotate-45" : "top-4"
-        }`}
-      />
-    </div>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-5 w-5"
-    >
-      <path
-        fillRule="evenodd"
-        d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z"
-        clipRule="evenodd"
-      />
-    </svg>
+    <span className="relative block h-5 w-6" aria-hidden>
+      <span className={cn(bar, open ? "top-2 rotate-45" : "top-0.5")} />
+      <span className={cn(bar, "top-2", open ? "opacity-0" : "opacity-100")} />
+      <span className={cn(bar, open ? "top-2 -rotate-45" : "top-[0.875rem]")} />
+    </span>
   );
 }
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Close the menu on navigation.
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
-        {/* Logo - Left */}
-        <Link href="/" className="flex-shrink-0" onClick={() => setMobileMenuOpen(false)}>
-          <Image
-            src="/logo/Logo1.png"
-            alt={BUSINESS_NAME}
-            width={200}
-            height={70}
-            className="h-12 w-auto sm:h-14 md:h-16 lg:h-20"
-            priority
-          />
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b bg-background transition-colors duration-200",
+        scrolled ? "border-border" : "border-transparent",
+      )}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
+        <Link href="/" className="flex min-h-11 shrink-0 items-center rounded-md" aria-label="Within Minutes Mobile Auto Repair, home">
+          <Logo />
         </Link>
 
-        {/* Desktop Navigation - Center */}
-        <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex">
+        <nav aria-label="Main" className="hidden items-center lg:flex xl:gap-1">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-foreground"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "relative whitespace-nowrap rounded-md px-2.5 py-2.5 text-[15px] font-medium transition-colors duration-150 xl:px-3",
+                isActive(link.href)
+                  ? "text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-primary"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Desktop CTA - Right */}
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-1 lg:flex xl:gap-2">
           <ThemeToggle />
-          <Button asChild>
+          <a
+            href={toTelLink(PUBLIC_PHONE)}
+            className="flex items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold tabular-nums transition-colors hover:text-primary"
+            aria-label={`Call ${PUBLIC_PHONE}`}
+          >
+            <Phone className="size-4 text-primary" aria-hidden />
+            <span className="hidden xl:inline">{PUBLIC_PHONE}</span>
+          </a>
+          <Button asChild className="h-11 px-5 text-[15px] font-semibold">
             <Link href="/contact">Get a Quote</Link>
           </Button>
         </div>
 
-        {/* Mobile Actions - Right */}
         <div className="flex items-center gap-1 lg:hidden">
-          {/* Theme Toggle */}
           <ThemeToggle />
-
-          {/* Call Button - Always visible on mobile */}
-          <Link
+          <a
             href={toTelLink(PUBLIC_PHONE)}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
-            aria-label="Call us"
+            className="flex size-11 items-center justify-center rounded-md bg-primary text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
+            aria-label={`Call ${PUBLIC_PHONE}`}
           >
-            <PhoneIcon />
-          </Link>
-
-          {/* Hamburger Menu Button */}
+            <Phone className="size-[18px]" aria-hidden />
+          </a>
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-md text-foreground transition-colors hover:bg-muted"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="flex size-11 items-center justify-center rounded-md text-foreground transition-colors duration-150 hover:bg-muted"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
-            <HamburgerIcon open={mobileMenuOpen} />
+            <HamburgerIcon open={menuOpen} />
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <div
-        className={`overflow-hidden border-t border-border bg-background transition-all duration-300 ease-in-out lg:hidden ${
-          mobileMenuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
-        }`}
+        id="mobile-menu"
+        className={cn(
+          "grid border-t border-border bg-background transition-[grid-template-rows,opacity,visibility] duration-300 ease-out lg:hidden",
+          menuOpen
+            ? "visible grid-rows-[1fr] opacity-100"
+            : "invisible grid-rows-[0fr] border-transparent opacity-0",
+        )}
       >
-        <nav className="mx-auto max-w-6xl px-4 py-4">
-          <ul className="space-y-1">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-muted"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 border-t border-border pt-4">
-            <Button asChild className="w-full" size="lg">
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                Get a Quote
-              </Link>
-            </Button>
-            <p className="mt-3 text-center text-sm text-muted-foreground">
-              Or call us at{" "}
-              <Link href={toTelLink(PUBLIC_PHONE)} className="font-semibold text-primary">
-                {PUBLIC_PHONE}
-              </Link>
-            </p>
+        <nav aria-label="Mobile" className="overflow-hidden">
+          <div className="mx-auto max-w-6xl px-4 py-4">
+            <ul className="space-y-1">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={cn(
+                      "flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition-colors hover:bg-muted",
+                      isActive(link.href) && "bg-muted text-primary",
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 border-t border-border pt-4">
+              <Button asChild className="w-full" size="lg">
+                <Link href="/contact">Get a Quote</Link>
+              </Button>
+              <p className="mt-3 text-center text-sm text-muted-foreground">
+                Or call{" "}
+                <a href={toTelLink(PUBLIC_PHONE)} className="font-semibold text-primary">
+                  {PUBLIC_PHONE}
+                </a>
+              </p>
+            </div>
           </div>
         </nav>
       </div>

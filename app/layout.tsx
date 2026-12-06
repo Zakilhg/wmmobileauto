@@ -1,22 +1,28 @@
-import type { Metadata } from "next";
-import { Inter, Oswald, Roboto_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { BUSINESS_NAME, SITE_URL } from "@/lib/config";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const inter = Inter({
+const barlow = Barlow({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const oswald = Oswald({
+const barlowCondensed = Barlow_Condensed({
   variable: "--font-display",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
 });
 
-const robotoMono = Roboto_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["500", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -46,28 +52,23 @@ export const metadata: Metadata = {
     siteName: BUSINESS_NAME,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/logo/Logo1.png",
-        width: 512,
-        height: 512,
-        alt: BUSINESS_NAME,
-      },
-    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: BUSINESS_NAME,
-    description: "Mobile mechanic & window tint services. We come to you!",
-    images: ["/logo/Logo1.png"],
+    description: "Mobile mechanic & window tint services in Northern Virginia. We come to you.",
   },
   robots: {
     index: true,
     follow: true,
   },
-  icons: [
-    { rel: "icon", url: "/favicon.ico" },
-    { rel: "apple-touch-icon", url: "/logo/Logo1.png" },
+  formatDetection: { telephone: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
   ],
 };
 
@@ -79,7 +80,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${oswald.variable} ${robotoMono.variable} antialiased`}
+        className={`${barlow.variable} ${barlowCondensed.variable} ${mono.variable} antialiased`}
         suppressHydrationWarning
       >
         <ThemeProvider>{children}</ThemeProvider>

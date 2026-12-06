@@ -1,4 +1,4 @@
-import { client } from "@/lib/sanity/client";
+import { CMS_REVALIDATE_SECONDS, client, isSanityConfigured } from "@/lib/sanity/client";
 import {
   faqsQuery,
   galleryQuery,
@@ -22,6 +22,12 @@ import {
   defaultServices,
   defaultSiteSettings,
 } from "@/lib/content/defaults";
+
+/** Fetches from Sanity with ISR caching; returns null when the CMS is not configured. */
+async function cmsFetch<T>(query: string): Promise<T | null> {
+  if (!isSanityConfigured) return null;
+  return client.fetch<T>(query, {}, { next: { revalidate: CMS_REVALIDATE_SECONDS } });
+}
 
 function cleanString(value?: string | null) {
   const trimmed = value?.trim();
@@ -56,7 +62,7 @@ function mergeSiteSettings(settings: SiteSettings | null): SiteSettings {
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   try {
-    const data = await client.fetch<SiteSettings | null>(siteSettingsQuery);
+    const data = await cmsFetch<SiteSettings>(siteSettingsQuery);
     return mergeSiteSettings(data);
   } catch {
     return defaultSiteSettings;
@@ -65,7 +71,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
 export async function getServices(): Promise<Service[]> {
   try {
-    const data = await client.fetch<Service[]>(servicesQuery);
+    const data = await cmsFetch<Service[]>(servicesQuery);
     if (!data?.length) return defaultServices;
     const defaultsByType = new Map(defaultServices.map((service) => [service.serviceType, service]));
 
@@ -105,7 +111,7 @@ export async function getServices(): Promise<Service[]> {
 
 export async function getFaqs(): Promise<Faq[]> {
   try {
-    const data = await client.fetch<Faq[]>(faqsQuery);
+    const data = await cmsFetch<Faq[]>(faqsQuery);
     if (!data?.length) return defaultFaqs;
     const cleaned = data
       .map((faq) => ({
@@ -122,7 +128,7 @@ export async function getFaqs(): Promise<Faq[]> {
 
 export async function getGallery(): Promise<GalleryItem[]> {
   try {
-    const data = await client.fetch<GalleryItem[]>(galleryQuery);
+    const data = await cmsFetch<GalleryItem[]>(galleryQuery);
     return data || [];
   } catch {
     return [];
@@ -131,7 +137,7 @@ export async function getGallery(): Promise<GalleryItem[]> {
 
 export async function getServiceAreas(): Promise<ServiceArea[]> {
   try {
-    const data = await client.fetch<ServiceArea[]>(serviceAreasQuery);
+    const data = await cmsFetch<ServiceArea[]>(serviceAreasQuery);
     if (!data?.length) return defaultServiceAreas;
     const cleaned = data
       .map((area) => ({
@@ -148,7 +154,7 @@ export async function getServiceAreas(): Promise<ServiceArea[]> {
 
 export async function getHours(): Promise<Hours> {
   try {
-    const data = await client.fetch<Hours | null>(hoursQuery);
+    const data = await cmsFetch<Hours>(hoursQuery);
     if (!data) return defaultHours;
     const schedule =
       data.schedule

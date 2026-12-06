@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 256">
+<style>@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&amp;display=swap'); .w{font-family:'Barlow Condensed',sans-serif;font-weight:700} .t{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:9px}</style>
+<g>
+<path fill-rule="evenodd" fill="#000" d="M128 240 L60.14 152.83 A86 86 0 1 1 195.86 152.83 Z M128 48 A52 52 0 1 0 128 152 A52 52 0 1 0 128 48 Z"/>
+<path fill="#000" d="M134.43 107.66 L161.86 78.12 A5 5 0 0 0 155.43 70.46 L121.57 92.34 Z"/>
+<circle cx="128" cy="100" r="15" fill="#000"/>
+</g>
+<text x="280" y="148" class="w" font-size="104">WITHIN MINUTES</text>
+<text x="284" y="206" class="t" font-size="40">MOBILE AUTO REPAIR</text>
+</svg>
