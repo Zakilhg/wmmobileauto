@@ -34,10 +34,11 @@ This is a production-ready marketing website for a mobile auto repair and window
 ## Features
 
 ### Frontend
-- **Responsive Design** — Mobile-first approach with optimized layouts for all screen sizes
-- **Dark Mode** — System preference detection with manual toggle
-- **Sticky Header** — With hamburger menu and quick-call button on mobile
-- **Animated Interactions** — Smooth transitions and micro-interactions
+- **Responsive Design** — Mobile-first layouts with a fixed call / text / quote bar on phones
+- **Dark Mode** — System preference detection with manual toggle, and an SVG logo that adapts to each theme
+- **Live Open Status** — "Open now / Opens at…" computed in the business's time zone, today's hours highlighted
+- **Quote Form** — Service picker, inline validation, deep links (`/contact?service=tint`), clear success and failure states
+- **Accessible** — Skip link, keyboard-friendly menu, `aria-current` navigation, reduced-motion support
 
 ### Content Management
 - **Sanity Studio** — Embedded CMS at `/studio` with custom login
@@ -47,13 +48,15 @@ This is a production-ready marketing website for a mobile auto repair and window
 ### Performance & SEO
 - **Server Components** — Leverages React Server Components for fast initial loads
 - **Auto Sitemap** — Dynamic `sitemap.xml` generation
-- **Structured Data** — JSON-LD for local business schema
-- **Meta Tags** — Open Graph and Twitter cards configured
+- **Structured Data** — JSON-LD for `AutoRepair` (hours, service area), `FAQPage` and breadcrumbs
+- **Meta Tags** — Canonical URLs, Open Graph and Twitter cards with a branded share image
+- **ISR** — CMS content is cached and refreshed every 5 minutes, no redeploy needed
 
 ### Security
-- **Protected CMS** — Cookie-based authentication for Studio access
-- **Rate Limiting** — Prevents spam on quote form
-- **Input Validation** — Zod schemas for form data
+- **Protected CMS** — Studio login issues a signed, expiring session cookie (HMAC); the password is never stored in the cookie
+- **Safe Emails** — All form input is HTML-escaped before it goes into notification emails
+- **Rate Limiting** — Per-IP cooldown, applied only after a request is actually delivered
+- **Input Validation** — Zod schemas with length limits, shared by client and server
 - **Honeypot Fields** — Bot protection without CAPTCHA
 
 ---
@@ -81,7 +84,7 @@ This is a production-ready marketing website for a mobile auto repair and window
 ├── sanity/
 │   └── schemas/             # Content type definitions
 └── public/
-    └── logo/                # Brand assets
+    └── logo/                # Logo PNG for emails / schema
 ```
 
 ---
@@ -99,8 +102,8 @@ This is a production-ready marketing website for a mobile auto repair and window
 
 1. **Clone the repository**
    ```bash
-   git https://github.com/Zakilhg/wmmobileauto.git
-   cd wm-mobile-auto
+   git clone https://github.com/Zakilhg/wmmobileauto.git
+   cd wmmobileauto
    ```
 
 2. **Install dependencies**
@@ -136,7 +139,12 @@ This is a production-ready marketing website for a mobile auto repair and window
    # Studio Auth
    STUDIO_USERNAME=admin
    STUDIO_PASSWORD=your-password
+   STUDIO_SESSION_SECRET=long-random-string   # optional, signs the login cookie
    ```
+
+   Every variable is optional for local development: without Sanity the site renders
+   the built-in default content, and without Resend the quote form tells visitors to
+   call or text instead.
 
 5. **Run the development server**
    ```bash
@@ -179,6 +187,17 @@ Access the CMS at `/studio` with your configured credentials.
 
 ---
 
+## Brand & Design System
+
+- **Logo** — the "Pin-Gauge" mark (location pin with a gauge needle) in `brand/logo-mark.svg`; geometry is shared with the site via `lib/brand.ts` and rendered by `components/site/Logo.tsx`.
+- **Colours** — slate `#0F172A` / `#1E293B`, action red `#DC2626`, background `#F8FAFC`.
+- **Type** — Barlow Condensed (headings) + Barlow (body), loaded with `next/font`.
+- **Style** — flat: no gradients, glows or heavy shadows; 150 ms hovers; 44 px touch targets.
+- **Logo kit** — every lockup, colourway, icon and the usage guide live in [`brand/kit/`](brand/kit/README.md).
+- Full rules: [`design-system/MASTER.md`](design-system/MASTER.md).
+
+---
+
 ## Scripts
 
 ```bash
@@ -186,6 +205,8 @@ npm run dev        # Start development server
 npm run build      # Build for production
 npm run start      # Start production server
 npm run lint       # Run ESLint
+npm run typecheck  # Type-check without emitting
+npm run brand      # Export kit PNGs and copy favicon / app icons into the site
 ```
 
 ---

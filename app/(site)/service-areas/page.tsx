@@ -1,61 +1,59 @@
 import { Metadata } from "next";
-import { PrimaryCtas } from "@/components/site/PrimaryCtas";
-import { Card, CardContent } from "@/components/ui/card";
+import { MessageSquare } from "lucide-react";
+import { JsonLd } from "@/components/site/JsonLd";
+import { CoverageMap } from "@/components/site/CoverageMap";
+import { CtaBand, PageHero } from "@/components/site/Sections";
 import { getServiceAreas } from "@/lib/sanity/fetch";
+import { PUBLIC_TEXT_NUMBER } from "@/lib/config";
+import { toSmsLink } from "@/lib/format";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Service Areas",
   description:
-    "Mobile mechanic and window tint service areas in Northern Virginia. Fairfax, Arlington, Alexandria, Falls Church, Vienna, Reston, and more.",
-  keywords: [
-    "mobile mechanic Fairfax",
-    "window tint Arlington",
-    "auto repair Alexandria",
-    "Northern Virginia auto service",
-    "mobile car repair near me",
-  ],
+    "Mobile mechanic and window tint service areas in Northern Virginia: Fairfax, Arlington, Alexandria, Falls Church, Vienna, Tysons, McLean, Reston, Herndon and more.",
+  alternates: { canonical: "/service-areas" },
 };
 
 export default async function ServiceAreasPage() {
   const serviceAreas = await getServiceAreas();
+  const withNotes = serviceAreas.filter((area) => area.notes);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 md:px-6">
-      <div className="space-y-4">
-        <h1 className="text-4xl font-semibold">Service Areas</h1>
-        <p className="text-lg text-muted-foreground">
-          We cover nearby cities and neighborhoods. Call if you are outside the list.
-        </p>
-        <PrimaryCtas />
-      </div>
+    <>
+      <JsonLd data={breadcrumbSchema([{ name: "Service Areas", path: "/service-areas" }])} />
 
-      <section className="mt-12 grid gap-4 md:grid-cols-3">
-        {serviceAreas.map((area) => (
-          <Card key={area._id}>
-            <CardContent className="space-y-2 pt-6 text-sm">
-              <p className="font-semibold">{area.city}</p>
-              {area.notes && <p className="text-muted-foreground">{area.notes}</p>}
-            </CardContent>
-          </Card>
-        ))}
-      </section>
+      <PageHero
+        eyebrow="Service Areas"
+        title="Northern Virginia, plotted."
+        description={`${serviceAreas.length} cities and the neighborhoods between them, all fully mobile. Not on the list? Text us your city or ZIP.`}
+      >
+        <a
+          href={toSmsLink(PUBLIC_TEXT_NUMBER)}
+          className="inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-6 font-semibold text-primary-foreground transition-colors duration-150 hover:bg-red-700"
+        >
+          <MessageSquare className="size-4" aria-hidden />
+          Text us your city
+        </a>
+      </PageHero>
 
-      <section className="mt-12 rounded-xl border border-dashed border-border bg-muted/10 p-8 text-center text-sm text-muted-foreground">
-        Map embed placeholder — add a map iframe here when ready.
-      </section>
-
-      <section className="mt-12 rounded-xl border border-border bg-muted/20 p-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h3 className="text-xl font-semibold">Not sure if we serve your area?</h3>
-            <p className="text-sm text-muted-foreground">
-              Text us your city and we will confirm availability.
-            </p>
-          </div>
-          <PrimaryCtas />
+      <section className="bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 md:px-8 md:pb-32">
+          <CoverageMap areas={serviceAreas} />
+          {withNotes.length > 0 && (
+            <dl className="mt-12 grid gap-x-12 border-t border-ink-line sm:grid-cols-2">
+              {withNotes.map((area) => (
+                <div key={area._id} className="flex gap-4 border-b border-ink-line py-4">
+                  <dt className="font-display text-lg font-bold uppercase">{area.city}</dt>
+                  <dd className="text-ink-muted">{area.notes}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </section>
-    </div>
+
+      <CtaBand title="Check your address" description="Text us your city or ZIP and we'll confirm we can get to you." />
+    </>
   );
 }
-

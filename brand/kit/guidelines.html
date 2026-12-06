@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- One-page logo usage guide. Rendered to guidelines.png (1200 wide). -->
+<html><head><meta charset="utf-8"><title>Within Minutes: logo usage</title><style>
+@font-face{font-family:BC;src:url(../fonts/BarlowCondensed-800.woff2) format("woff2");font-weight:800}
+@font-face{font-family:BC;src:url(../fonts/BarlowCondensed-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:B;src:url(../fonts/Barlow-500.woff2) format("woff2");font-weight:500}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;background:#F8FAFC;color:#0F172A;font:500 15px/1.5 B,sans-serif}
+header{background:#0F172A;color:#F8FAFC;padding:48px 64px;display:flex;justify-content:space-between;align-items:center}
+header img{height:84px}
+header p{margin:0;font-family:BC;font-weight:600;letter-spacing:.2em;font-size:14px;color:#CBD5E1}
+main{padding:40px 64px 56px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+section{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px 28px}
+section.full{grid-column:1/-1}
+h2{font-family:BC;font-weight:800;text-transform:uppercase;font-size:26px;margin:0 0 4px;letter-spacing:.01em}
+h2 span{color:#DC2626}
+.k{color:#475569;margin:0 0 16px}
+.row{display:flex;gap:16px;align-items:stretch}
+.tile{flex:1;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:22px;min-height:120px}
+.tile img{max-width:100%;max-height:76px}
+.cap{font-size:12px;color:#475569;margin-top:6px;text-align:center}
+.sw{flex:1;border-radius:10px;overflow:hidden;border:1px solid #E2E8F0}
+.sw div:first-child{height:84px}
+.sw div:last-child{padding:10px 12px;font-size:12px;line-height:1.55}
+.sw b{font-size:14px;display:block}
+.clear{position:relative;display:inline-block;padding:30px;background:repeating-linear-gradient(45deg,#FEE2E2 0 6px,#fff 6px 12px);border:1px dashed #DC2626;border-radius:6px}
+.clear img{display:block;height:90px;background:#fff}
+.x{position:absolute;font:800 13px BC;color:#DC2626}
+ul{margin:0;padding-left:18px}
+li{margin:3px 0}
+.dont{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.dont div{text-align:center;font-size:12px;color:#475569}
+.dont .b{height:90px;border-radius:8px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:6px}
+.dont .b::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#DC2626 calc(50% - 1.5px),#DC2626 calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.dont img{height:54px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #E2E8F0}
+th{font-family:BC;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#475569}
+</style></head><body>
+<header><img src="svg/horizontal-reversed.svg" alt=""><p>LOGO USAGE · v1.0</p></header>
+<main>
+<section class="full">
+  <h2>The logo</h2>
+  <p class="k">A location pin whose head is a gauge: <b>we come to you, and we're quick about it.</b> Use the horizontal lockup first; stacked where space is tall; the symbol alone for icons and small spaces.</p>
+  <div class="row">
+    <div style="flex:1.6"><div class="tile" style="background:#fff;border:1px solid #E2E8F0"><img src="svg/horizontal-color.svg" alt=""></div><div class="cap">Horizontal (primary)</div></div>
+    <div style="flex:1"><div class="tile" style="background:#fff;border:1px solid #E2E8F0"><img src="svg/stacked-color.svg" alt="" style="max-height:none;width:88%"></div><div class="cap">Stacked</div></div>
+    <div style="flex:.6"><div class="tile" style="background:#fff;border:1px solid #E2E8F0"><img src="svg/symbol-color.svg" alt=""></div><div class="cap">Symbol</div></div>
+    <div style="flex:.6"><div class="tile" style="background:#fff;border:1px solid #E2E8F0"><img src="svg/app-icon.svg" alt=""></div><div class="cap">App icon</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Clear space</h2>
+  <p class="k">Keep empty space of <b>1 X</b> on every side, where X is the thickness of the gauge ring (about 15 % of the symbol's height). It scales with the logo.</p>
+  <div style="text-align:center"><div class="clear"><img src="svg/horizontal-color.svg" alt=""><span class="x" style="left:10px;top:50%;transform:translateY(-50%)">X</span><span class="x" style="right:10px;top:50%;transform:translateY(-50%)">X</span><span class="x" style="top:6px;left:50%">X</span><span class="x" style="bottom:6px;left:50%">X</span></div></div>
+</section>
+
+<section>
+  <h2>Minimum size</h2>
+  <p class="k">Below 32 px use the <b>small cut</b> (<code>symbol-small</code>): thicker ring, bigger needle.</p>
+  <table><tr><th>Version</th><th>Screen</th><th>Print</th></tr>
+  <tr><td>Horizontal</td><td>140 px wide</td><td>35 mm wide</td></tr>
+  <tr><td>Stacked</td><td>80 px wide</td><td>20 mm wide</td></tr>
+  <tr><td>Symbol</td><td>16 px tall</td><td>6 mm tall</td></tr></table>
+</section>
+
+<section class="full">
+  <h2>Colour</h2>
+  <p class="k">Red is for the mark and for actions only. Slate carries the wordmark and dark surfaces. Pantone matches are the nearest equivalents: check them against a printed swatch book before ordering.</p>
+  <div class="row">
+    <div class="sw"><div style="background:#DC2626"></div><div><b>Action Red</b>#DC2626 · RGB 220 38 38<br>CMYK 0 83 83 14 · Pantone 485 C</div></div>
+    <div class="sw"><div style="background:#0F172A"></div><div><b>Slate</b>#0F172A · RGB 15 23 42<br>CMYK 64 45 0 84 · Pantone 5395 C</div></div>
+    <div class="sw"><div style="background:#1E293B"></div><div><b>Slate Raised</b>#1E293B · RGB 30 41 59<br>Dark panels, secondary surfaces</div></div>
+    <div class="sw"><div style="background:#475569"></div><div><b>Steel</b>#475569 · RGB 71 85 105<br>Tagline on light, body copy</div></div>
+    <div class="sw"><div style="background:#F8FAFC"></div><div><b>Paper</b>#F8FAFC · RGB 248 250 252<br>Light backgrounds</div></div>
+  </div>
+</section>
+
+<section class="full">
+  <h2>Approved backgrounds</h2>
+  <div class="row">
+    <div style="flex:1"><div class="tile" style="background:#fff;border:1px solid #E2E8F0"><img src="svg/horizontal-color.svg" alt=""></div><div class="cap">Full colour on white / paper</div></div>
+    <div style="flex:1"><div class="tile" style="background:#0F172A"><img src="svg/horizontal-reversed.svg" alt=""></div><div class="cap">Reversed on slate</div></div>
+    <div style="flex:1"><div class="tile" style="background:#DC2626"><img src="svg/horizontal-white.svg" alt=""></div><div class="cap">All white on red</div></div>
+    <div style="flex:1"><div class="tile" style="background:#fff;border:1px solid #E2E8F0"><img src="svg/horizontal-black.svg" alt=""></div><div class="cap">One-colour black (fax, stamps, engraving)</div></div>
+  </div>
+</section>
+
+<section class="full">
+  <h2>Don't</h2>
+  <div class="dont">
+    <div><div class="b"><img src="svg/symbol-color.svg" alt="" style="transform:scaleX(1.6)"></div>Stretch or squash</div>
+    <div><div class="b"><img src="svg/symbol-color.svg" alt="" style="filter:hue-rotate(200deg)"></div>Recolour</div>
+    <div><div class="b"><img src="svg/symbol-color.svg" alt="" style="transform:rotate(20deg)"></div>Rotate</div>
+    <div><div class="b"><img src="svg/symbol-color.svg" alt="" style="filter:drop-shadow(4px 6px 3px rgba(0,0,0,.5))"></div>Add effects</div>
+    <div><div class="b" style="background:#EF4444"><img src="svg/symbol-color.svg" alt=""></div>Low contrast</div>
+    <div><div class="b" style="background:repeating-linear-gradient(30deg,#94A3B8 0 10px,#E2E8F0 10px 22px)"><img src="svg/symbol-color.svg" alt=""></div>Busy backgrounds</div>
+  </div>
+  <p class="k" style="margin:16px 0 0">Also: don't retype the wordmark in another font, rearrange the lockup, or change the spacing between symbol and name. Use the master files in <code>brand/kit/svg</code>.</p>
+</section>
+
+<section class="full">
+  <h2>Type</h2>
+  <p class="k" style="margin:0"><b>Barlow Condensed</b> 600–800, uppercase, for headings and the wordmark · <b>Barlow</b> 400–700 for body text. Both are free (SIL Open Font License) from Google Fonts. The wordmark in the logo files is already outlined, so it needs no font.</p>
+</section>
+</main>
+</body></html>

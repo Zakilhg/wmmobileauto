@@ -1,0 +1,36 @@
+{
+  "brand": "Within Minutes",
+  "tagline": "Mobile Auto Repair",
+  "brief": "A mobile mechanic and window-tint business in Northern Virginia that comes to the customer's driveway, workplace or roadside. The identity has to feel quick, dependable and local, read clearly on a van, a shirt and a 16 px browser tab, and replace a raster logo that had a typo in it.",
+  "adjectives": ["fast", "dependable", "local", "straightforward"],
+  "criteria": "Success: one clear idea (we come to you, fast), works in one colour and reversed, legible at 16 px, distinct from wrench-and-gear repair-shop clichés.",
+  "mockups": ["business-card", "website", "signage", "tshirt", "social", "app-icon"],
+  "nav": ["Mechanic", "Window Tint", "Areas", "Get a Quote"],
+  "brand_color": "#DC2626",
+  "tile_color": "#0F172A",
+  "greyscale": false,
+  "final": true,
+  "designer": "Within Minutes",
+  "concepts": [
+    {
+      "name": "Pin-Gauge",
+      "symbol": "../svg/symbol-color.svg",
+      "lockup": "../svg/horizontal-color.svg",
+      "stacked": "../svg/stacked-color.svg",
+      "avatar": "../svg/app-icon.svg",
+      "symbol_on_tile": "../svg/symbol-color.svg",
+      "stacked_on_tile": "../svg/stacked-reversed.svg",
+      "symbol_on_dark": "../svg/symbol-color.svg",
+      "lockup_on_dark": "../svg/horizontal-reversed.svg",
+      "stacked_on_dark": "../svg/stacked-reversed.svg",
+      "idea": "A location pin whose head is a gauge: we come to you, and we're quick about it.",
+      "rationale": [
+        "Mobile service and speed in one shape, with no wrench-and-gear cliché",
+        "Built from one circle, two tangents and a 45° needle, so it holds up from 16 px favicon to van door",
+        "Condensed, heavy wordmark reads at a glance from the roadside"
+      ]
+    }
+  ],
+  "recommendation": "Pin-Gauge: the final mark for Within Minutes Mobile Auto Repair.",
+  "next_steps": ["Order a trademark search", "Van and uniform artwork from the stacked reversed lockup", "Print proofs of the red against Pantone 485 C"]
+}

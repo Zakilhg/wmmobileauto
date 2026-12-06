@@ -1,37 +1,39 @@
 import { NextRequest, NextResponse } from "next/server";
+import { STUDIO_COOKIE, getStudioCredentials, verifyStudioToken } from "@/lib/studio-auth";
 
-const STUDIO_COOKIE = "studio_auth";
-
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (!pathname.startsWith("/studio")) {
     return NextResponse.next();
   }
 
-  const username = process.env.STUDIO_USERNAME;
-  const password = process.env.STUDIO_PASSWORD;
-
-  if (!username || !password) {
+  const credentials = getStudioCredentials();
+  if (!credentials) {
     return NextResponse.next();
   }
 
+  const isAuthed = await verifyStudioToken(
+    request.cookies.get(STUDIO_COOKIE)?.value,
+    credentials,
+  );
+
   if (pathname.startsWith("/studio/login")) {
-    const isAuthed = request.cookies.get(STUDIO_COOKIE)?.value === `${username}:${password}`;
     if (isAuthed) {
       const url = request.nextUrl.clone();
       url.pathname = "/studio";
+      url.search = "";
       return NextResponse.redirect(url);
     }
     return NextResponse.next();
   }
 
-  const cookie = request.cookies.get(STUDIO_COOKIE)?.value;
-  if (cookie === `${username}:${password}`) {
+  if (isAuthed) {
     return NextResponse.next();
   }
 
   const url = request.nextUrl.clone();
   url.pathname = "/studio/login";
+  url.search = "";
   url.searchParams.set("from", pathname);
   return NextResponse.redirect(url);
 }
@@ -39,4 +41,3 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: ["/studio/:path*"],
 };
-
